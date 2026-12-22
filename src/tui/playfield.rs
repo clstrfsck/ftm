@@ -602,12 +602,8 @@ pub mod tests {
             kind: PieceKind::T,
             cells: [(4, 16), (3, 17), (4, 17), (5, 17)],
         });
-        for col in 3..=7 {
-            view.rows[18][col] = Some(PieceKind::L);
-        }
-        for col in 0..=8 {
-            view.rows[19][col] = Some(PieceKind::J);
-        }
+        view.rows[18][3..=7].fill(Some(PieceKind::L));
+        view.rows[19][0..=8].fill(Some(PieceKind::J));
         view
     }
 
