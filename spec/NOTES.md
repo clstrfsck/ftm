@@ -978,6 +978,35 @@ Measuring it retired the reason, and the tab now offers PILOT.
 
 ---
 
+## What the egui 0.38 upgrade settled
+
+`GUI.md` §G1.1's pin moved from 0.36 to 0.38, two minor versions of the library
+§G1.1 says breaks its API most freely. **It took no code change at all**: the two
+version numbers, and the places that name them.
+
+- **The MSRV did not move.** `egui` and `eframe` 0.37 and 0.38 both declare
+  1.95, so §3, `rust-version` and the `msrv` job stay where G5 put them. Nor
+  was the toolchain holding the pin back: the MSRV-aware resolver locked the
+  same 142 packages with the 1.95 floor as without it. The pin itself was the
+  only thing between the tree and 0.38.
+- **0.37 rebuilt the font path, and it did not reach this game.** It took
+  `default_fonts` out of egui's defaults and added an eframe `system_fonts`
+  feature, on by default. This crate names `default_fonts` explicitly and turns
+  defaults off, so it gets exactly the fonts it had. `system_fonts` is
+  deliberately not taken: everything this front-end draws is ASCII, and a
+  machine's installed fonts would make the window's glyphs depend on the
+  machine.
+- **The native attract screen's text is pixel-identical** across the two
+  versions: the title, the menu and the high-score panel, cropped from a
+  full-resolution capture and diffed with an empty bounding box. **The tab's
+  attract and playing screens are identical by eye**, at the same seed, side by
+  side. The native *playing* screen was not seen. That session could bring the
+  window forward but had no Accessibility permission to send it a key, which is
+  the drive recipe below failing at its first step rather than a finding.
+- **The release wasm got smaller**, 6.94 MB to 6.78 MB, which is 2%.
+
+---
+
 ## Driving and looking at the front-ends
 
 The condensed recipes are in `CLAUDE.md` under **Commands**. This is the

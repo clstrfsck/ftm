@@ -49,7 +49,7 @@ that document owns. `§Gn` means this file, and `§Pn` `PILOT.md`.
 
 ### G1.1 The dependency pin, and the MSRV it sets
 
-`egui` and `eframe` are pinned at **0.36** and move together. `egui` breaks its
+`egui` and `eframe` are pinned at **0.38** and move together. `egui` breaks its
 API across minor versions more freely than the project's other dependencies do,
 and `eframe` and the `web-sys` the wasm build needs (§G8) are both versioned
 against it, so the pin is one decision rather than three. (`egui_kittest` would
@@ -92,7 +92,8 @@ moment, and reports them on the console as they arise (§G8.6).
 `shell::round::Round`, which `EGUI-PLAN.md` G4 made a front-end's to drive
 (`FRONTEND.md` F7).
 
-`eframe` 0.36 splits its callback in two, and the split lands where §15.2's does:
+`eframe` splits its callback in two (since 0.36), and the split lands where
+§15.2's does:
 
 | `eframe` | §15.2 | What it does |
 |---|---|---|

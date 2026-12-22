@@ -8,7 +8,7 @@
 //! object, and this module is what a *window* adds to it: `egui`'s event
 //! queue, a painter, and a repaint request.
 //!
-//! `eframe` 0.36 splits its callback in two, and the split lands exactly where
+//! `eframe` splits its callback in two (since 0.36), and the split lands where
 //! §15.2's does. [`App::logic`](eframe::App::logic) is steps 1-4 and 6-7 and is
 //! called even while the window is hidden; [`App::ui`](eframe::App::ui) is step
 //! 5 and is called only when there is something to paint into. So the pump

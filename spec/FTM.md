@@ -209,8 +209,8 @@ are visible to another.
 
 | Crate | Version | Purpose |
 |---|---|---|
-| `eframe` | 0.36 | The application shell: a window natively, a canvas on the web. `default-features = false` with `glow`, because what this front-end draws is rectangles and OpenGL/WebGL2 is the smaller and more widely available of its two backends. |
-| `egui` | 0.36 | Immediate-mode drawing and the key event stream (§G1, §G2). |
+| `eframe` | 0.38 | The application shell: a window natively, a canvas on the web. `default-features = false` with `glow`, because what this front-end draws is rectangles and OpenGL/WebGL2 is the smaller and more widely available of its two backends. |
+| `egui` | 0.38 | Immediate-mode drawing and the key event stream (§G1, §G2). |
 
 Plus `clap`, `directories`, `anyhow` and `chrono` in its **native** build, which
 shares the terminal front-end's answers to §6.2, §6.4 and §14 — one `src/native.rs`
